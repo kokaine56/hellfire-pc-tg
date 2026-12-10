@@ -1,0 +1,33 @@
+{
+  "name": "telegram-bot",
+  "version": "1.0.25",
+  "description": "HELLFIRE PC Control Center & Media Server",
+  "type": "module",
+  "main": "src/index.js",
+  "author": "HELLFIRE",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "tauri": "tauri",
+    "fetch:bins": "node scripts/fetch-bins.mjs",
+    "build:sidecar": "node scripts/build-sidecar.mjs",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "bump:version": "node scripts/bump-version.mjs",
+    "build:win": "node scripts/bump-version.mjs && node scripts/fetch-bins.mjs && node scripts/build-sidecar.mjs && node scripts/scan-secrets.mjs && npx tauri build --bundles nsis",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cloudflared": "^0.9.0",
+    "dotenv": "^16.4.7",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "grammy": "^1.35.0",
+    "hls.js": "^1.7.4",
+    "telegram": "^2.26.22"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.10.1",
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6"
+  }
+}

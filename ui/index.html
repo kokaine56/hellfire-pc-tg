@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HELLFIRE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="titlebar-drag" data-tauri-drag-region></div>
+    <div class="titlebar-controls">
+      <button id="win-min" class="win-btn" title="Minimize" aria-label="Minimize">
+        <svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="5.5" width="8" height="1.2" fill="currentColor"/></svg>
+      </button>
+      <button id="win-max" class="win-btn" title="Maximize" aria-label="Maximize">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="2.2" y="2.2" width="7.6" height="7.6" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button id="win-close" class="win-btn close" title="Close" aria-label="Close">
+        <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.3"><path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar glass-panel">
+      <div class="brand-block">
+        <div class="brand-logo-tile">
+          <svg class="brand-flame" viewBox="0 0 48 48" fill="none">
+            <defs>
+              <linearGradient id="hfFlame" x1="24" y1="4" x2="24" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffb347"/>
+                <stop offset="55%" stop-color="#ff7a1a"/>
+                <stop offset="100%" stop-color="#e8450d"/>
+              </linearGradient>
+            </defs>
+            <path d="M25 5C25 5 12 15.5 12 27.5C12 35.5 17.5 42 24 42C30.5 42 36 35.5 36 27.5C36 21.5 33 17 33 17C33 17 31.2 21.8 28 21.8C28 14.5 25 5 25 5Z" fill="url(#hfFlame)"/>
+            <path d="M24 23C24 23 19.5 27.5 19.5 32.5C19.5 35.8 21.5 38.5 24 38.5C26.5 38.5 28.5 35.8 28.5 32.5C28.5 27.5 24 23 24 23Z" fill="#ffe1b0"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">Hellfire</div>
+          <div class="brand-sub">Media Server</div>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="side-item active" data-tab="dashboard" title="Dashboard">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="side-item" data-tab="library" title="Library">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Library</span>
+        </button>
+        <button class="side-item" data-tab="settings" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button class="side-item" data-tab="logs" title="Logs">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Logs</span>
+        </button>
+      </nav>
+
+      <div class="side-status-card">
+        <div class="side-status-row">
+          <span id="side-status-dot" class="status-dot stopped"></span>
+          <div>
+            <div id="side-status-title">Server Stopped</div>
+            <div id="side-status-sub" class="side-status-sub">Ready to start</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <div class="page-header">
+        <div class="page-title-wrap">
+          <div>
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-subtitle">Monitor and manage your media server</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div id="status-pill" class="conn-pill offline">
+            <span class="pill-dot"></span>
+            <span id="status-pill-txt">Stopped</span>
+          </div>
+          <button id="btn-toggle-bot" class="btn white pill">▶ Start Server</button>
+        </div>
+      </div>
+
+      <main class="content-scroll">
+        <!-- DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <div id="waiting-card" class="card wait-card" style="display:none">
+            <div>
+              <strong>Waiting for internet</strong>
+              <div id="waiting-reason" class="sub-text">Checking connectivity…</div>
+            </div>
+            <button id="btn-retry-connect" class="btn sm">Retry now</button>
+          </div>
+
+          <div id="last-error-card" class="card err-card" style="display:none">
+            <div style="min-width:0">
+              <strong style="color:#f87171">Last error</strong>
+              <div id="status-error" class="sub-text" style="color:#fca5a5"></div>
+            </div>
+            <button id="btn-copy-last-error" class="btn sm">Copy</button>
+          </div>
+
+          <div class="dash-row-1">
+            <div class="card glass-card ram-card">
+              <div class="metric-head">
+                <span class="icon-box blue">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></svg>
+                </span>
+                <div>
+                  <div class="metric-title">Memory (RAM)</div>
+                  <div id="ram-val" class="metric-big">-- <span class="den">/ -- GB</span></div>
+                </div>
+              </div>
+              <div class="bar glass-bar"><div id="ram-fill" class="bar-fill white"></div></div>
+              <div id="ram-pct" class="sub-text">--% used • -- free</div>
+            </div>
+
+            <div class="card glass-card net-card">
+              <div class="metric-head">
+                <span class="icon-box violet">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17V5m0 0l-3 3m3-3l3 3M17 7v12m0 0l-3-3m3 3l3-3"/></svg>
+                </span>
+                <div>
+                  <div class="metric-title">Network Data</div>
+                  <div id="net-live" class="metric-big">0 B <span class="den">/ 0 B/s</span></div>
+                </div>
+              </div>
+              <div class="net-boxes">
+                <div class="net-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14m0 0l-5-5m5 5l5-5"/></svg>
+                  <div>
+                    <span class="sub-text">Downloaded</span>
+                    <strong id="net-today-rx" class="mono">0 B</strong>
+                    <div id="net-alltime-rx" class="sub-text net-alltime">All time: 0 B</div>
+                  </div>
+                </div>
+                <div class="net-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5m0 0l-5 5m5-5l5 5"/></svg>
+                  <div>
+                    <span class="sub-text">Uploaded</span>
+                    <strong id="net-today-tx" class="mono">0 B</strong>
+                    <div id="net-alltime-tx" class="sub-text net-alltime">All time: 0 B</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="hero-open-library" class="hero-card glass-card" role="button" tabindex="0">
+              <div class="hero-logo-circle">
+                <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+                  <path d="M25 5C25 5 12 15.5 12 27.5C12 35.5 17.5 42 24 42C30.5 42 36 35.5 36 27.5C36 21.5 33 17 33 17C33 17 31.2 21.8 28 21.8C28 14.5 25 5 25 5Z" fill="#fff"/>
+                </svg>
+              </div>
+              <div class="hero-title">Hellfire</div>
+              <div class="hero-sub">Your Media Server</div>
+            </div>
+          </div>
+
+          <div class="card glass-card wifi-card" id="wifi-card">
+            <div class="wifi-left">
+              <span class="icon-box glass">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+              </span>
+              <div class="wifi-copy">
+                <div class="wifi-title-row">
+                  <strong>Wi-Fi Status</strong>
+                  <span id="wifi-badge" class="badge teal">Idle</span>
+                </div>
+                <div id="wifi-status-meta" class="sub-text">Start the server to monitor Wi-Fi.</div>
+                <div id="wifi-checks-row" class="wifi-checks-row">
+                  <span id="chk-wifi" class="chk-pill">Wi-Fi: —</span>
+                  <span id="chk-portal" class="chk-pill">Portal: —</span>
+                  <span id="chk-internet" class="chk-pill">Internet: —</span>
+                  <span id="chk-telegram" class="chk-pill">Telegram: —</span>
+                </div>
+              </div>
+            </div>
+            <div class="wifi-actions">
+              <button id="btn-wifi-login" class="btn glass sm pill">↻ Login now</button>
+              <button id="btn-wifi-auto" class="btn glass sm pill">Auto-login: On</button>
+            </div>
+          </div>
+
+          <div class="dash-row-activity">
+            <div class="card glass-card" id="bot-activity-card">
+              <div class="storage-head">
+                <div class="storage-title">
+                  <span class="icon-box glass sm">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </span>
+                  <span>Bot Activity</span>
+                </div>
+                <span id="bot-activity-badge" class="badge green"><span class="dot-inline"></span> Live</span>
+              </div>
+              <div class="activity-split">
+                <div class="activity-stat">
+                  <div class="sub-text">Active Uptime</div>
+                  <div id="bot-uptime-total" class="activity-val">0s</div>
+                  <div id="bot-uptime-val" class="sub-text">Streak: 0s</div>
+                </div>
+                <div class="activity-stat">
+                  <div class="sub-text">Downtime</div>
+                  <div id="bot-downtime-total" class="activity-val">0s</div>
+                  <div id="bot-downtime-val" class="sub-text">Streak: 0s</div>
+                </div>
+              </div>
+              <div id="bot-restart-meta" class="sub-text bot-restart-meta" style="display:none"></div>
+            </div>
+
+            <div class="card glass-card" id="media-sessions-card">
+              <div class="storage-head">
+                <div class="storage-title">
+                  <span class="icon-box glass sm">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  </span>
+                  <span>Active Media Servers</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span id="media-sessions-count" class="badge muted">0</span>
+                  <button id="btn-stop-all-media" class="btn sm danger pill" style="display:none">Stop All</button>
+                </div>
+              </div>
+              <div id="media-sessions-list" class="media-sessions-list">
+                <div class="media-empty">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" opacity="0.35"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg>
+                  <div class="sub-text">No active media server sessions.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card glass-card">
+            <div class="storage-head">
+              <div class="storage-title">
+                <span class="icon-box glass sm">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                </span>
+                <span>Storage</span>
+              </div>
+              <button id="btn-manage-storage" class="btn glass sm pill">Manage Storage →</button>
+            </div>
+            <div id="storage-list" class="drives-grid">
+              <div class="sub-text">Waiting for metrics…</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LIBRARY -->
+        <section id="tab-library" class="tab-panel">
+          <div class="card lib-toolbar">
+            <div>
+              <strong>Media Inbox</strong>
+              <div id="lib-inbox-path" class="sub-text mono">Loading…</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button id="btn-lib-refresh" class="btn sm">↻ Refresh</button>
+            </div>
+          </div>
+          <div id="hosted-banner" class="card hosted-banner" style="display:none">
+            <strong id="hosted-title">Hosting Media</strong>
+            <div class="hosted-links">
+              <span id="hosted-url" class="mono sub-text"></span>
+              <button id="btn-copy-hosted" class="btn sm">Copy link</button>
+              <button id="btn-open-hosted" class="btn sm primary">Open in browser</button>
+              <button id="btn-stop-hosted" class="btn sm danger">Stop</button>
+            </div>
+          </div>
+          <div id="lib-grid" class="lib-grid"></div>
+        </section>
+
+        <!-- STORAGE -->
+        <section id="tab-storage" class="tab-panel">
+          <div class="card">
+            <div class="storage-head">
+              <div class="storage-title">Drives</div>
+              <button id="btn-storage-back" class="btn sm">← Back to Dashboard</button>
+            </div>
+            <div id="storage-detail-drives" class="drives-grid"></div>
+          </div>
+          <div class="card">
+            <h3>Largest Folders in Media Inbox</h3>
+            <div id="storage-folders" class="lib-grid"></div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="tab-settings" class="tab-panel">
+          <div id="first-run-card" class="card wait-card" style="display:none">
+            <div>
+              <strong>First-Run Setup</strong>
+              <div class="sub-text">Enter your Telegram Bot Token and Admin IDs (required) to get started. API ID/Hash and Wi-Fi credentials are optional.</div>
+            </div>
+          </div>
+          <div id="settings-err" class="err-banner"></div>
+
+          <div class="settings-grid">
+            <div class="card">
+              <h3>Credentials &amp; Wi-Fi</h3>
+              <div class="field">
+                <label for="BOT_TOKEN">Telegram Bot Token (required)</label>
+                <div id="saved-BOT_TOKEN" class="saved-row" style="display:none">
+                  <span class="saved-badge">✔ Saved</span>
+                  <div style="display:flex;gap:6px">
+                    <button type="button" class="btn sm" data-secret-replace="BOT_TOKEN">Replace</button>
+                    <button type="button" class="btn sm" data-secret-remove="BOT_TOKEN">Remove</button>
+                  </div>
+                </div>
+                <div id="input-wrap-BOT_TOKEN" class="input-row">
+                  <span class="notset-badge">Not set</span>
+                  <input id="BOT_TOKEN" type="password" placeholder="123456789:ABC...">
+                  <button type="button" class="btn sm" data-mask="BOT_TOKEN">Show</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="ADMIN_IDS">Admin User IDs (comma-separated, required)</label>
+                <input id="ADMIN_IDS" type="text" placeholder="123456789">
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="TELEGRAM_API_ID">Telegram API ID</label><input id="TELEGRAM_API_ID" type="text"></div>
+                <div class="field">
+                  <label for="TELEGRAM_API_HASH">Telegram API Hash</label>
+                  <div id="saved-TELEGRAM_API_HASH" class="saved-row" style="display:none">
+                    <span class="saved-badge">✔ Saved</span>
+                    <div style="display:flex;gap:6px">
+                      <button type="button" class="btn sm" data-secret-replace="TELEGRAM_API_HASH">Replace</button>
+                      <button type="button" class="btn sm" data-secret-remove="TELEGRAM_API_HASH">Remove</button>
+                    </div>
+                  </div>
+                  <div id="input-wrap-TELEGRAM_API_HASH" class="input-row">
+                    <span class="notset-badge">Not set</span>
+                    <input id="TELEGRAM_API_HASH" type="password">
+                    <button type="button" class="btn sm" data-mask="TELEGRAM_API_HASH">Show</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field"><label for="WIFI_SSID">Wi-Fi network name (SSID)</label><input id="WIFI_SSID" type="text" placeholder="Optional"></div>
+              <div class="field"><label for="WIFI_PORTAL_URL">Wi-Fi Portal URL</label><input id="WIFI_PORTAL_URL" type="text"></div>
+              <div class="grid-2">
+                <div class="field"><label for="WIFI_USERNAME">Wi-Fi Username</label><input id="WIFI_USERNAME" type="text"></div>
+                <div class="field">
+                  <label for="WIFI_PASSWORD">Wi-Fi Password</label>
+                  <div id="saved-WIFI_PASSWORD" class="saved-row" style="display:none">
+                    <span class="saved-badge">✔ Saved</span>
+                    <div style="display:flex;gap:6px">
+                      <button type="button" class="btn sm" data-secret-replace="WIFI_PASSWORD">Replace</button>
+                      <button type="button" class="btn sm" data-secret-remove="WIFI_PASSWORD">Remove</button>
+                    </div>
+                  </div>
+                  <div id="input-wrap-WIFI_PASSWORD" class="input-row">
+                    <span class="notset-badge">Not set</span>
+                    <input id="WIFI_PASSWORD" type="password">
+                    <button type="button" class="btn sm" data-mask="WIFI_PASSWORD">Show</button>
+                  </div>
+                </div>
+              </div>
+              <label class="toggle"><input id="WIFI_AUTO_LOGIN" type="checkbox"> Wi-Fi Auto-Login</label>
+            </div>
+
+            <div class="card">
+              <h3>General &amp; Thresholds</h3>
+              <label class="switch-row" for="autoLaunchWindows">
+                <span>Launch when Windows starts</span>
+                <span class="switch">
+                  <input id="autoLaunchWindows" type="checkbox">
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+              <label class="toggle"><input id="autoStartBot" type="checkbox"> Start bot automatically when app opens</label>
+              <label class="toggle"><input id="closeToTray" type="checkbox"> Close button hides to tray</label>
+              <div class="field">
+                <label for="MEDIA_INBOX_DIR">Media Folder</label>
+                <div class="input-row">
+                  <input id="MEDIA_INBOX_DIR" type="text">
+                  <button type="button" class="btn sm" id="btn-pick-media">Browse</button>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="MIN_FREE_MEM_MB">Min Free RAM (MB)</label><input id="MIN_FREE_MEM_MB" type="number"></div>
+                <div class="field"><label for="MAX_CPU_PERCENT">Max CPU (%)</label><input id="MAX_CPU_PERCENT" type="number"></div>
+                <div class="field"><label for="MIN_FREE_DISK_GB">Min Free Disk (GB)</label><input id="MIN_FREE_DISK_GB" type="number"></div>
+                <div class="field"><label for="MEDIA_SERVER_TTL_MIN">Media TTL (min)</label><input id="MEDIA_SERVER_TTL_MIN" type="number"></div>
+              </div>
+              <div class="field"><label for="FFMPEG_PATH">ffmpeg override (optional)</label><input id="FFMPEG_PATH" type="text"></div>
+              <div class="field"><label for="FFPROBE_PATH">ffprobe override (optional)</label><input id="FFPROBE_PATH" type="text"></div>
+              <div class="field"><label for="CLOUDFLARED_PATH">cloudflared override (optional)</label><input id="CLOUDFLARED_PATH" type="text"></div>
+              <div class="field"><label for="PROXY_URL">Proxy URL (optional)</label><input id="PROXY_URL" type="text" placeholder="http://127.0.0.1:7890"></div>
+            </div>
+          </div>
+
+          <div class="save-bar">
+            <button id="btn-import-env" type="button" class="btn">Import from .env</button>
+            <button id="btn-network-test-settings" type="button" class="btn">Network test</button>
+            <button id="btn-reset-all" type="button" class="btn danger">Reset all settings</button>
+            <span id="settings-save-status" class="save-indicator"></span>
+            <button id="btn-save-restart" class="btn primary pill" style="margin-left:auto">Restart bot</button>
+          </div>
+          <pre id="network-test-out" class="nettest-box" style="display:none"></pre>
+        </section>
+
+        <!-- LOGS -->
+        <section id="tab-logs" class="tab-panel">
+          <div class="card logs-toolbar">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span class="status-dot"></span>
+              <strong>Live Logs</strong>
+              <span id="logs-count" class="muted mono">0 lines</span>
+            </div>
+            <div class="chips" role="group" aria-label="Log level filter">
+              <button class="chip active" data-level="all">All</button>
+              <button class="chip" data-level="warn">Warnings</button>
+              <button class="chip" data-level="error">Errors</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <label class="toggle" style="margin:0"><input id="logs-hide-warnings" type="checkbox" checked> Hide warnings</label>
+              <label class="toggle" style="margin:0"><input id="logs-autoscroll" type="checkbox" checked> Auto-scroll</label>
+              <button id="btn-network-test-logs" class="btn sm">Network test</button>
+              <button id="btn-clear-logs" class="btn sm">Clear</button>
+              <button id="btn-copy-logs" class="btn sm">Copy</button>
+              <button id="btn-copy-diagnostics" class="btn sm">Diagnostics</button>
+              <button id="btn-open-logs" class="btn sm">Open folder</button>
+            </div>
+          </div>
+          <div id="logs-view" class="logs-view"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="delete-confirm-modal" class="modal-backdrop" style="display:none" role="dialog" aria-modal="true" aria-labelledby="del-modal-title">
+    <div class="modal-card">
+      <h3 id="del-modal-title">Delete Permanently?</h3>
+      <p class="sub-text">This removes the downloaded item from your PC permanently.</p>
+      <div class="modal-meta">
+        <div><span class="muted">Name:</span> <strong id="del-modal-name"></strong></div>
+        <div><span class="muted">Size:</span> <strong id="del-modal-size" class="mono"></strong></div>
+      </div>
+      <div class="modal-actions">
+        <button id="del-modal-cancel" type="button" class="btn">Cancel</button>
+        <button id="del-modal-confirm" type="button" class="btn danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
