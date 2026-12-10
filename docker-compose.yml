@@ -1,0 +1,36 @@
+services:
+  hellfire-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${HELLFIRE_IMAGE:-ghcr.io/hellfire/telegram-bot:latest}
+    container_name: hellfire-bot
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      HELLFIRE_DATA_DIR: /app/data
+      MEDIA_INBOX_DIR: /app/media
+    volumes:
+      - ./data:/app/data
+      - ${MEDIA_HOST_DIR:-./media}:/app/media
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+
+  watchtower:
+    image: containrrr/watchtower:latest
+    container_name: hellfire-watchtower
+    profiles: ["auto-deploy"]
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 300 --cleanup --label-enable

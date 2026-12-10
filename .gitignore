@@ -1,9 +1,46 @@
+# Dependencies
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & secrets
 .env
-*.log
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+
+# Runtime data, logs & media
 data/
+media/
+logs/
+*.log
+*.session
+
+# Build outputs
 dist/
 dist-sidecar/
+coverage/
 src-tauri/target/
 src-tauri/binaries/
 src-tauri/resources/
+*.exe
+*.msi
+*.nsis
+*.deb
+*.AppImage
+*.dmg
+
+# IDE, OS & tooling
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.ua/
+*.swp
+*.swo
